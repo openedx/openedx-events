@@ -17,10 +17,37 @@ class RoleAssignmentData:
         role (str): The role that is assigned (e.g., 'course_admin').
         scope (str): The scope in which the role is assigned (e.g., 'course-v1:edX+DemoX+Demo_Course').
         actor_id (int): The database ID of the actor performing the operation, if available.
+        role_change_id (str): The ``change_id`` of the role definition change that caused this
+            assignment change (e.g., the removal of a custom role), if any. Direct assignments
+            and removals leave it empty.
     """
 
     operation = attr.ib(type=str)
     subject = attr.ib(type=str)
     role = attr.ib(type=str)
     scope = attr.ib(type=str)
+    actor_id = attr.ib(type=int, default=None)
+    role_change_id = attr.ib(type=str, default=None)
+
+
+@attr.s(frozen=True)
+class RoleDefinitionData:
+    """
+    Data related to a change to a role definition.
+
+    A role definition is the set of permissions a role grants and its display fields. The event
+    type tells whether the role was created, updated or deleted.
+
+    Attributes:
+        change_id (str): A UUID that identifies this change. Assignment changes caused by it carry
+            the same value in ``RoleAssignmentData.role_change_id``.
+        role (str): The namespaced key of the role (e.g., 'role^custom_course_designer').
+        changes (str): A JSON object, as a string, describing the change: the full role for a
+            creation or deletion, or only the fields that changed for an update.
+        actor_id (int): The database ID of the actor performing the operation, if available.
+    """
+
+    change_id = attr.ib(type=str)
+    role = attr.ib(type=str)
+    changes = attr.ib(type=str)
     actor_id = attr.ib(type=int, default=None)
