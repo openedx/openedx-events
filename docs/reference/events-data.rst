@@ -31,6 +31,12 @@ Enterprise Subdomain
 .. automodule:: openedx_events.enterprise.data
    :members:
 
+Authz Subdomain
+***************
+
+.. automodule:: openedx_events.authz.data
+   :members:
+
 **Maintenance chart**
 
 +--------------+-------------------------------+----------------+--------------------------------+
