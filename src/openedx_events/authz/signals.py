@@ -39,7 +39,7 @@ ROLE_ASSIGNMENT_DELETED = OpenEdxPublicSignal(
 # .. event_type: org.openedx.authz.role_definition.created
 # .. event_name: ROLE_DEFINITION_CREATED
 # .. event_key_field: role_definition.role
-# .. event_description: Emitted when a role definition is created in Open edX.
+# .. event_description: Emitted when a custom role is created in Open edX.
 # .. event_data: RoleDefinitionData
 # .. event_trigger_repository: openedx/openedx-authz
 ROLE_DEFINITION_CREATED = OpenEdxPublicSignal(
@@ -53,7 +53,7 @@ ROLE_DEFINITION_CREATED = OpenEdxPublicSignal(
 # .. event_type: org.openedx.authz.role_definition.updated
 # .. event_name: ROLE_DEFINITION_UPDATED
 # .. event_key_field: role_definition.role
-# .. event_description: Emitted when a role definition is updated in Open edX.
+# .. event_description: Emitted when a custom role's description or permissions change in Open edX.
 # .. event_data: RoleDefinitionData
 # .. event_trigger_repository: openedx/openedx-authz
 ROLE_DEFINITION_UPDATED = OpenEdxPublicSignal(
@@ -67,7 +67,7 @@ ROLE_DEFINITION_UPDATED = OpenEdxPublicSignal(
 # .. event_type: org.openedx.authz.role_definition.deleted
 # .. event_name: ROLE_DEFINITION_DELETED
 # .. event_key_field: role_definition.role
-# .. event_description: Emitted when a role definition is deleted in Open edX.
+# .. event_description: Emitted when a custom role is removed in Open edX.
 # .. event_data: RoleDefinitionData
 # .. event_trigger_repository: openedx/openedx-authz
 ROLE_DEFINITION_DELETED = OpenEdxPublicSignal(
