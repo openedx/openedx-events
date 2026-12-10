@@ -1,0 +1,68 @@
+{
+  "name": "CloudEvent",
+  "type": "record",
+  "doc": "Avro Event Format for CloudEvents created with openedx_events/schema",
+  "fields": [
+    {
+      "name": "role_definition",
+      "type": {
+        "name": "RoleDefinitionChangeData",
+        "type": "record",
+        "fields": [
+          {
+            "name": "change_id",
+            "type": "string"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": [
+              "null",
+              {
+                "name": "RoleDescriptionChangeData",
+                "type": "record",
+                "fields": [
+                  {
+                    "name": "old",
+                    "type": "string"
+                  },
+                  {
+                    "name": "new",
+                    "type": "string"
+                  }
+                ]
+              }
+            ],
+            "default": null
+          },
+          {
+            "name": "permissions_added",
+            "type": {
+              "type": "array",
+              "items": "string"
+            }
+          },
+          {
+            "name": "permissions_removed",
+            "type": {
+              "type": "array",
+              "items": "string"
+            }
+          },
+          {
+            "name": "actor_id",
+            "type": [
+              "null",
+              "long"
+            ],
+            "default": null
+          }
+        ]
+      }
+    }
+  ],
+  "namespace": "org.openedx.authz.role_definition.updated"
+}
