@@ -6,7 +6,7 @@
     {
       "name": "role_definition",
       "type": {
-        "name": "RoleDefinitionData",
+        "name": "RoleDefinitionChangeData",
         "type": "record",
         "fields": [
           {
@@ -18,8 +18,39 @@
             "type": "string"
           },
           {
-            "name": "changes",
-            "type": "string"
+            "name": "description",
+            "type": [
+              "null",
+              {
+                "name": "RoleDescriptionChangeData",
+                "type": "record",
+                "fields": [
+                  {
+                    "name": "old",
+                    "type": "string"
+                  },
+                  {
+                    "name": "new",
+                    "type": "string"
+                  }
+                ]
+              }
+            ],
+            "default": null
+          },
+          {
+            "name": "permissions_added",
+            "type": {
+              "type": "array",
+              "items": "string"
+            }
+          },
+          {
+            "name": "permissions_removed",
+            "type": {
+              "type": "array",
+              "items": "string"
+            }
           },
           {
             "name": "actor_id",

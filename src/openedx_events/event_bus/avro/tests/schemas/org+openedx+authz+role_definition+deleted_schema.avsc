@@ -18,8 +18,26 @@
             "type": "string"
           },
           {
-            "name": "changes",
+            "name": "display_name",
             "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "scope_types",
+            "type": {
+              "type": "array",
+              "items": "string"
+            }
+          },
+          {
+            "name": "permissions",
+            "type": {
+              "type": "array",
+              "items": "string"
+            }
           },
           {
             "name": "actor_id",
